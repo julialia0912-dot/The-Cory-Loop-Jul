@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cozy Loop - Premium Perfume Store</title>
+    <!-- Font & Icon Pack Premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Reset & Core Style --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fdfbfc;
+            color: #2d2d2d;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: #ffffff;
+            padding: 20px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #8c7662;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li.active a {
+            color: #8c7662;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 22px;
+            font-size: 18px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -7px;
+            right: -10px;
+            background: #8c7662;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: 600;
+        }
+
+        /* --- Tabbing Views --- */
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        /* --- HOME / DASHBOARD VIEW --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1920') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .btn-shop {
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 14px 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-shop:hover {
+            background: #8c7662;
+            color: #fff;
+        }
+
+        .store-container {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .section-title p {
+            font-size: 14px;
+            color: #777;
+            font-weight: 300;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: #8c7662;
+            margin: 15px auto 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: #fff;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #8c7662;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 12px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 340px;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .add-to-cart-overlay {
+            position: absolute;
+            bottom: -55px;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: bottom 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover .add-to-cart-overlay {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .product-cat {
+            font-size: 11px;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #8c7662;
+        }
+
+        /* --- TENTANG PARFUM VIEW --- */
+        .about-section {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .about-content h2 {
+            font-size: 28px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* --- KONTAK VIEW --- */
+        .contact-section {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-radius: 4px;
+        }
+
+        .contact-card i {
+            font-size: 40px;
+            color: #25d366; /* Warna khas WhatsApp */
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .contact-card p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #111111;
+            color: #888888;
+            padding: 50px 5% 30px;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 100px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-socials a {
+            margin: 0 12px;
+            font-size: 16px;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: #8c7662;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 28px; }
+            .product-image { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="logo" onclick="switchView('view-home')">Cozy<span>Loop</span></div>
+        <nav>
+            <ul>
+                <li id="nav-home" class="menu-item active"><a onclick="switchView('view-home')">Home</a></li>
+                <li id="nav-about" class="menu-item"><a onclick="switchView('view-about')">Tentang Parfum</a></li>
+                <li id="nav-contact" class="menu-item"><a onclick="switchView('view-contact')">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <div class="cart-icon" onclick="alert('Keranjang belanja dibuka!')">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cart-counter">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HOME / DASHBOARD KATALOG -->
+    <div id="view-home" class="page-view active-view">
+        <div class="hero">
+            <h1>Aroma Yang Menemukanmu</h1>
+            <p>Eksplorasi koleksi parfum premium edisi terbatas dengan nuansa kehangatan dan kemewahan yang tahan lama.</p>
+            <button class="btn-shop" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'});">Jelajahi Produk</button>
+        </div>
+
+        <div class="store-container" id="catalog">
+            <div class="section-title">
+                <h2>Koleksi Terlaris</h2>
+                <p>Varian parfum terbaik pilihan pelanggan minggu ini</p>
+            </div>
+
+            <div class="product-grid">
+                <!-- Produk 1 -->
+                <div class="product-card">
+                    <span class="sale-badge">Sale</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600" alt="Parfum">
+                        <div class="add-to-cart-overlay" onclick="addToCart()">Tambah Ke Keranjang</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Eau De Parfum</div>
+                        <h3 class="product-title">Velvet Warmth No. 04</h3>
+                        <div class="product-price">Rp620.000</div>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600" alt="Parfum">
+                        <div class="add-to-cart-overlay" onclick="addToCart()">Tambah Ke Keranjang</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Unisex Fragrance</div>
+                        <h3 class="product-title">Cozy Loop Signature</h3>
+                        <div class="product-price">Rp1.150.000</div>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="product-card">
+                    <span class="sale-badge">Sale</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600" alt="Parfum">
+                        <div class="add-to-cart-overlay" onclick="addToCart()">Tambah Ke Keranjang</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-cat">Oud & Wood Series</div>
+                        <h3 class="product-title">Midnight Amber</h3>
+                        <div class="product-price">Rp1.250.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: TENTANG PARFUM -->
+    <div id="view-about" class="page-view">
+        <div class="about-section">
+            <img class="about-img" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200" alt="Tentang Parfum">
+            <div class="about-content">
+                <h2>Tentang Seni Wewangian Kami</h2>
+                <p>Di Cozy Loop, kami percaya bahwa parfum bukan sekadar aroma, melainkan sebuah identitas tidak kasat mata yang melekat pada kepribadian Anda. Setiap botol parfum kami diracik menggunakan bahan-bahan organik berkualitas tinggi yang diekstrak langsung oleh para ahli perfumer profesional.</p>
+                <p>Koleksi kami dirancang khusus untuk menciptakan impresi kehangatan (*coziness*), kemewahan, dan daya tahan aroma yang bisa menemani aktivitas Anda hingga seharian penuh baik di dalam maupun di luar ruangan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: KONTAK -->
+    <div id="view-contact" class="page-view">
+        <div class="contact-section">
+            <div class="contact-card">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>Hubungi Layanan Pelanggan</h3>
+                <p>Punya pertanyaan seputar produk atau ingin melakukan pemesanan kustom? Ketuk tombol di bawah ini untuk terhubung langsung via WhatsApp.</p>
+                <!-- Integrasi Nomor Handphone Pemilik -->
+                <a href="https://wa.me/62881023748746" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp" style="color:white; font-size:16px; margin-right:8px; margin-bottom:0;"></i> Chat WhatsApp (0881-0237-48746)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 CozyLoop Perfume. All Rights Reserved.</p>
+        <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://wa.me/62881023748746" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE MENU SWITCHER -->
+    <script>
+        let currentCartCount = 0;
+
+        function addToCart() {
+            currentCartCount++;
+            document.getElementById('cart-counter').innerText = currentCartCount;
+            alert('Sukses! Parfum ditambahkan ke keranjang belanja.');
+        }
+
+        // Fungsi router untuk berpindah halaman secara dinamis ala SPA WordPress
+        function switchView(viewId) {
+            // Sembunyikan semua section
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(v => v.classList.remove('active-view'));
+
+            // Tampilkan section yang dipilih
+            document.getElementById(viewId).classList.add('active-view');
+
+            // Atur status active pada navbar menu
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+
+            if (viewId === 'view-home') document.getElementById('nav-home').classList.add('active');
+            if (viewId === 'view-about') document.getElementById('nav-about').classList.add('active');
+            if (viewId === 'view-contact') document.getElementById('nav-contact').classList.add('active');
+
+            // Scroll otomatis ke atas halaman saat pindah menu
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
